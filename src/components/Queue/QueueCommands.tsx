@@ -92,7 +92,17 @@ const QueueCommands: React.FC<QueueCommandsProps> = ({
         </div>
 
         {/* Screenshot */}
-        {/* Removed screenshot button from main bar for seamless screenshot-to-LLM UX */}
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] leading-none">Screenshot</span>
+          <div className="flex gap-1">
+            <button className="bg-white/10 hover:bg-white/20 transition-colors rounded-md px-1.5 py-1 text-[11px] leading-none text-white/70">
+              ⌘
+            </button>
+            <button className="bg-white/10 hover:bg-white/20 transition-colors rounded-md px-1.5 py-1 text-[11px] leading-none text-white/70">
+              H
+            </button>
+          </div>
+        </div>
 
         {/* Solve Command */}
         {screenshots.length > 0 && (
@@ -233,8 +243,11 @@ const QueueCommands: React.FC<QueueCommandsProps> = ({
       </div>
       {/* Audio Result Display */}
       {audioResult && (
-        <div className="mt-2 p-2 bg-white/10 rounded text-white text-xs max-w-md">
-          <span className="font-semibold">Audio Result:</span> {audioResult}
+        <div className="mt-2 p-2 bg-black rounded text-white text-xs max-w-md">
+          <span className="font-semibold">Audio Result:</span>
+          <pre className="whitespace-pre-wrap mt-2">
+            {audioResult}
+          </pre>
         </div>
       )}
       {/* Chat Dialog Overlay */}

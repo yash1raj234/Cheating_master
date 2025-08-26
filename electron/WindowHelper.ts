@@ -1,4 +1,3 @@
-
 import { BrowserWindow, screen } from "electron"
 import { AppState } from "main"
 import path from "node:path"
@@ -6,7 +5,7 @@ import path from "node:path"
 const isDev = process.env.NODE_ENV === "development"
 
 const startUrl = isDev
-  ? "http://localhost:5180"
+  ? "http://localhost:5173"
   : `file://${path.join(__dirname, "../dist/index.html")}`
 
 export class WindowHelper {
@@ -86,10 +85,10 @@ export class WindowHelper {
       show: false, // Start hidden, then show after setup
       alwaysOnTop: true,
       frame: false,
-      transparent: true,
+      transparent: false, // changed from true
       fullscreenable: false,
       hasShadow: false,
-      backgroundColor: "#00000000",
+      backgroundColor: "#000000", // changed from "#00000000"
       focusable: true,
       resizable: true,
       movable: true,
